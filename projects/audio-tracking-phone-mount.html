@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZDT0JBMJR1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-ZDT0JBMJR1');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Audio-Tracking Phone Mount | Timothy Bielefeld</title>
+
+  <meta
+    name="description"
+    content="Hands-free RP2350-based audio-tracking smartphone mount developed for Purdue ECE 36200 using dual I2S MEMS microphones, PIO, cross-correlation TDOA, PWM servo control, SPI TFT visualization, and ultrasonic obstacle sensing."
+  >
+
+  <link rel="canonical" href="https://timbeely.github.io/projects/audio-tracking-phone-mount.html">
+
+  <meta property="og:title" content="Audio-Tracking Phone Mount | Timothy Bielefeld">
+  <meta
+    property="og:description"
+    content="RP2350 smartphone mount that tracks speakers using dual I2S microphones, PIO, TDOA estimation, PWM servo control, and an SPI TFT radar interface."
+  >
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://timbeely.github.io/projects/audio-tracking-phone-mount.html">
+
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+  <header>
+    <h1>Audio-Tracking Phone Mount</h1>
+
+    <p class="subtitle">
+      RP2350 • C • PIO / I2S • PWM • SPI • GPIO
+    </p>
+
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="index.html" class="active">Projects</a>
+      <a href="../resume.html">Resume</a>
+      <a href="https://github.com/timbeely" target="_blank">GitHub</a>
+      <a href="https://linkedin.com/in/tj-bielefeld" target="_blank">LinkedIn</a>
+    </nav>
+  </header>
+
+
+  <section>
+
+    <p>
+      <a href="index.html">← Back to Projects</a>
+    </p>
+
+
+    <!-- PROJECT OVERVIEW -->
+
+    <h2>Project Overview</h2>
+
+    <p>
+      Built for Purdue University's ECE 36200 (Fall 2026) as Team 63, the
+      Audio-Tracking Phone Mount is a hands-free smartphone platform that
+      automatically pans toward an active speaker using two stationary digital
+      microphones and an RP2350 microcontroller. By estimating sound arrival
+      direction and rotating the phone mount accordingly, the system reduces
+      the need for manual camera adjustments during podcasts, filming, and
+      other recordings.
+    </p>
+
+    <p>
+      Firmware was developed in C using PlatformIO and the Pico SDK,
+      coordinating synchronized audio capture, signal processing, servo
+      actuation, display rendering, and ultrasonic distance sensing on a
+      single RP2350 Proton board.
+    </p>
+
+    <figure style="margin: 24px 0;">
+      <img
+        src="../assets/images/audio-tracking-mount/thumbnail.JPG"
+        alt="Assembled RP2350 audio-tracking phone mount prototype and breadboard setup"
+        style="width: 100%; max-width: 760px; border-radius: 10px; border: 1px solid var(--border); display: block;"
+      >
+      <figcaption style="margin-top: 8px; font-size: 0.9rem; color: var(--text-muted);">
+        Assembled prototype featuring the 3D-printed mount, DS3218 servo, dual stationary I2S microphones, RP2350 Proton board, and TFT radar display.
+      </figcaption>
+    </figure>
+
+
+    <!-- HOW IT WORKS -->
+
+    <h2>System Architecture &amp; How It Works</h2>
+
+    <div class="project">
+      <p>
+        <strong>1. Capture (PIO / I2S):</strong> Two fixed, spatially
+        separated Adafruit I2S MEMS microphones (SPH0645LM4H) receive the same
+        sound at slightly different times. RP2350 Programmable I/O (PIO)
+        captures synchronized digital audio samples over I2S so sample timing
+        stays aligned for comparison.
+      </p>
+      <p>
+        <strong>2. Estimate (TDOA):</strong> Cross-correlation compares the
+        two audio streams across different sample offsets. The offset with the
+        strongest correlation estimates the time difference of arrival (TDOA),
+        which is converted into a sound arrival angle.
+      </p>
+      <p>
+        <strong>3. Track (PWM):</strong> Filtering reduces fluctuations in the
+        estimated angle to prevent erratic motion. The resulting angle maps to
+        a 50 Hz PWM signal driving a DS3218 digital servo, rotating the phone
+        platform while both microphones remain stationary.
+      </p>
+      <p style="margin-bottom: 0;">
+        <strong>4. Visualize &amp; Sense (SPI / GPIO):</strong> An SPI TFT
+        LCD renders a radar-style interface with a live directional arrow and
+        angular readout, while an HC-SR04 ultrasonic sensor uses GPIO trigger
+        and echo timing to measure distance to nearby obstacles.
+      </p>
+    </div>
+
+
+    <!-- HARDWARE & TECHNICAL STACK -->
+
+    <h2>Technical Stack &amp; Materials</h2>
+
+    <ul>
+      <li>
+        <strong>Microcontroller:</strong>
+        RP2350 Proton board (central processing and peripheral control)
+      </li>
+
+      <li>
+        <strong>Firmware:</strong>
+        C (PlatformIO + Pico SDK)
+      </li>
+
+      <li>
+        <strong>Audio Input (PIO / I2S):</strong>
+        2× Adafruit I2S MEMS microphones (SPH0645LM4H)
+      </li>
+
+      <li>
+        <strong>Actuation (PWM):</strong>
+        DS3218 digital servo driven with a 50 Hz PWM signal
+      </li>
+
+      <li>
+        <strong>Visualization (SPI):</strong>
+        SPI TFT LCD with live radar-style directional interface
+      </li>
+
+      <li>
+        <strong>Obstacle Sensing (GPIO):</strong>
+        HC-SR04 ultrasonic distance sensor
+      </li>
+
+      <li>
+        <strong>Mechanical &amp; Power:</strong>
+        3D-printed phone mount, breadboard wiring, and 9 W power supply
+      </li>
+    </ul>
+
+
+    <!-- GALLERY -->
+
+    <h2>Project Visuals</h2>
+
+    <h3>TFT Radar Interface</h3>
+    <figure style="margin: 16px 0 28px;">
+      <img
+        src="../assets/images/audio-tracking-mount/tft-radar-display.jpg"
+        alt="SPI TFT LCD displaying the radar-style sound tracking interface and angle readout"
+        style="width: 100%; max-width: 640px; border-radius: 10px; border: 1px solid var(--border); display: block;"
+      >
+      <figcaption style="margin-top: 8px; font-size: 0.9rem; color: var(--text-muted);">
+        Live SPI TFT LCD radar display showing estimated sound direction, angular readout, and ultrasonic distance status.
+      </figcaption>
+    </figure>
+
+    <h3>3D-Printed Phone Mount CAD</h3>
+    <figure style="margin: 16px 0 28px;">
+      <img
+        src="../assets/images/audio-tracking-mount/cad-model.png"
+        alt="CAD model of the 3D-printed audio-tracking phone mount assembly"
+        style="width: 100%; max-width: 640px; border-radius: 10px; border: 1px solid var(--border); display: block;"
+      >
+      <figcaption style="margin-top: 8px; font-size: 0.9rem; color: var(--text-muted);">
+        CAD assembly of the custom 3D-printed rotating phone platform and stationary base.
+      </figcaption>
+    </figure>
+
+
+    <!-- TEAM & POSTER -->
+
+    <h2>Team &amp; Documentation</h2>
+
+    <p>
+      <strong>ECE 36200, Team 63 (Fall 2026):</strong>
+      Preston Mo • Calvin Joe • Sourish Manthati • TJ Bielefeld
+    </p>
+
+    <p>
+      <a
+        class="secondary-button"
+        href="../assets/images/audio-tracking-mount/Team_63_ECE362_Project_Poster.pdf"
+        target="_blank"
+        rel="noopener"
+      >
+        View Project Poster (PDF) →
+      </a>
+    </p>
+
+
+    <div class="project-navigation">
+
+      <a class="secondary-button" href="index.html">
+        ← Back to Projects
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <footer>
+    <p>© 2026 Timothy Bielefeld</p>
+  </footer>
+
+</body>
+</html>
